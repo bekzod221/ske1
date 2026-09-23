@@ -2837,7 +2837,6 @@
     "key": "EDGY7D-E6IML1",
     "hwid": "",
     "version": "1.0",
-    "duration": "7d",
-    "expiresAt": null
+    "expiresAt": "31.12.2030 23:59:59"
   }
 ]
