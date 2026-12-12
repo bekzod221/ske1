@@ -44,6 +44,48 @@ function gameOf(game) {
     return g || { label: String(game), emoji: '🎮' };
 }
 
+// The client's User-Agent names the real app, e.g.
+//   "CriticalOps/3392 CFNetwork/3826.600.41 Darwin/24.6.0"
+// which is far more reliable than the route it authed through — a key can hit /mlbbnew
+// from any game. Map the UA product token onto a GAMES slug.
+const UA_ALIASES = {
+    criticalops: 'cops', 'critical-ops': 'cops', critops: 'cops',
+    mobilelegends: 'mlbb', mlbb: 'mlbb', mobilelegend: 'mlbb',
+    pubgmobile: 'pubgm', pubgm: 'pubgm', pubg: 'pubgm', shadowtrackerextra: 'pubgm',
+    callofduty: 'codm', codm: 'codm', activision: 'codm', codmobile: 'codm',
+    standoff2: 'so2', standoff: 'so2', so2: 'so2',
+    freefire: 'ff', ff: 'ff', dragon: 'ff',
+    deltaforce: 'delta', delta: 'delta',
+    bountyrush: 'opbr', opbr: 'opbr', onepiece: 'opbr',
+    combatmaster: 'combat', combat: 'combat',
+    counterflame: 'flame', flame: 'flame',
+    '8ballpool': '8bp', eightballpool: '8bp', '8bp': '8bp',
+};
+
+// UA products that say nothing about the game — never treat these as the app name.
+const UA_GENERIC = new Set([
+    'cfnetwork', 'darwin', 'mozilla', 'okhttp', 'dalvik', 'curl', 'wget',
+    'postmanruntime', 'python-requests', 'java', 'go-http-client', 'axios',
+    'node-fetch', 'unity', 'unityplayer', 'applecoremedia', 'alamofire',
+]);
+
+// Returns a GAMES slug, or the raw product name so an unmapped app still shows its real
+// title instead of "Unknown"; '' when the UA tells us nothing.
+function gameFromUA(req) {
+    const ua = req?.headers?.['user-agent'];
+    if (!ua) return '';
+    for (const token of String(ua).trim().split(/\s+/)) {
+        const product = token.split('/')[0].replace(/[^A-Za-z0-9._-]/g, '');
+        if (!product) continue;
+        const norm = product.toLowerCase().replace(/[._-]/g, '');
+        if (UA_GENERIC.has(norm)) continue;
+        if (UA_ALIASES[norm]) return UA_ALIASES[norm];
+        // Unknown but app-looking token (not a bare version/number): show it as-is.
+        if (/[A-Za-z]{3}/.test(product)) return product;
+    }
+    return '';
+}
+
 // ---------------------------------------------------------------- client ip
 
 // Render / any reverse proxy puts the real client first in x-forwarded-for.
@@ -212,7 +254,8 @@ function notify(kind, opts = {}) {
 
     return geo(ip)
         .then((g) => {
-            const gi = gameOf(game);
+            // UA wins: the route a key authed through is not the game it's running in.
+            const gi = gameOf(gameFromUA(req) || game);
             const left = timeLeft(expiresAt);
             const flags = [];
             if (g?.proxy)   flags.push('proxy/VPN');
@@ -265,4 +308,4 @@ function notify(kind, opts = {}) {
         });
 }
 
-module.exports = { notify, clientIp, geo, flagOf, gameOf, GAMES, bot, CHANNEL };
+module.exports = { notify, clientIp, geo, flagOf, gameOf, gameFromUA, GAMES, bot, CHANNEL };
