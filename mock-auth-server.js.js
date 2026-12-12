@@ -52,12 +52,19 @@ function encJSON(obj) {
     return Buffer.concat([iv, ct]).toString("base64");   // base64( IV(16) || ciphertext )
 }
 
+// Render puts the real client IP in x-forwarded-for; without this req.ip is the proxy.
+app.set('trust proxy', true);
+
 app.use(express.json());
 app.use(cors())
 app.use(express.urlencoded({ extended: true }));
 
 const bot_token = "8751382190:AAHR1JzTVp7S0KGTCPosik8eumSij8TRO3U"
 const bot = new TelegramBot(bot_token)
+
+// Structured Telegram notifier (notify.js): renders an HTML card with game, key, hwid,
+// version, expiry + the caller's IP / country+flag / city / ISP / VPN flags.
+const { notify } = require('./notify');
 
 // Admin secret guard: /showall exposes every license key, so it must only be readable by the
 // owner's key dashboard (apiweb) and the MelonityPRO activator bot. Set ADMIN_API_SECRET on the
@@ -122,13 +129,7 @@ app.post('/api/auth', (req, res) => {
     setTimeout(() => {
         const body = req.body
         const {key, hwid} = body
-        bot.sendMessage('@edgynotifier', `New launch from hwid: ${hwid}, and user: ${key}.`)
-        .then(() => {
-            console.log('Message sent');
-        })
-        .catch((err) => {
-            console.error('Telegram error:', err);
-        });
+        notify('launch', { req, game: body.game, key, hwid, version: body.version });
         res.status(200).json({
             status: "success",
             expiresAt: 1773503710,
@@ -179,13 +180,7 @@ app.post(/^\/api\/auth\/{0,}$/, (req, res) => {
     setTimeout(() => {
         const body = req.body
         const {key, hwid} = body
-        bot.sendMessage('@edgynotifier', `New launch from hwid: ${hwid}, and user: ${key}.`)
-        .then(() => {
-            console.log('Message sent');
-        })
-        .catch((err) => {
-            console.error('Telegram error:', err);
-        });
+        notify('launch', { req, game: body.game, key, hwid, version: body.version });
         
         res.status(200).json({
             status: "success",
@@ -222,6 +217,7 @@ app.post('/mlbb', async (req, res) => {
         }
 
         if (modkey == "beggyowns") {
+            notify('admin', { req, game: 'mlbb', key: modkey, hwid: visitorid, version });
             return res.status(200).json({
                 status: "adminsuccess", 
                 message: "You're the dev huh... holy aura"
@@ -300,13 +296,10 @@ app.post('/mlbb', async (req, res) => {
         const expiresFormatted = `${yyyy}-${mm}-${dd} ${hh}:${mi}:${ss}`;
 
         // Send Telegram notification (don't await to avoid blocking response)
-        bot.sendMessage('@edgynotifier', `New launch from hwid: ${visitorid}, and user: ${modkey}. For MLBB`)
-            .then(() => {
-                console.log('Message sent');
-            })
-            .catch((err) => {
-                console.error('Telegram error:', err);
-            });
+        notify('launch', {
+            req, game: 'mlbb', key: modkey, hwid: visitorid,
+            version, expiresAt: matchedItem.expiresAt
+        });
 
         return res.status(200).json({
             status: "success",
@@ -341,13 +334,8 @@ app.post('/verifyformlbbcracknewonetig', async (req, res) => {
             // return res.status(400).json({ status: "error", message: "modkey and visitorid are required" });
         }
         if(modkey == "ipaomtk") {
-             bot.sendMessage('@edgynotifier', `Nigga tried to login for free.`)
-            .then(() => {
-                console.log('Message sent');
-            })
-            .catch((err) => {
-                console.error('Telegram error:', err);
-            });
+             notify('free', { req, game: 'mlbb', key: modkey, hwid: visitorid,
+                 note: 'Tried to launch on the expired free-trial key.' });
             return res.status(200).json({
                 banot: "otban",
                 sa: "Free trial has ended! Please buy a new key in telegram: @melonityios",
@@ -357,13 +345,8 @@ app.post('/verifyformlbbcracknewonetig', async (req, res) => {
             });
         }
         if(modkey == "beggyowns") {
-             bot.sendMessage('@edgynotifier', `New launch from hwid: ${visitorid}, and user: IPAOMTK.`)
-            .then(() => {
-                console.log('Message sent');
-            })
-            .catch((err) => {
-                console.error('Telegram error:', err);
-            });
+             notify('admin', { req, game: 'mlbb', key: modkey, hwid: visitorid,
+                 note: 'Dev key — all features unlocked.' });
             return res.status(200).json({
                 banot: "heng",
                 sa: "Thanks for using ♦️Melonity :)",
@@ -430,12 +413,9 @@ app.post('/verifyformlbbcracknewonetig', async (req, res) => {
         const ss = String(exp.getSeconds()).padStart(2, '0');
         const expiresFormatted = `${yyyy}-${mm}-${dd} ${hh}:${mi}:${ss}`;
 
-        bot.sendMessage('@edgynotifier', `New launch from hwid: ${visitorid}, and user: ${modkey}. For MLBB`)
-        .then(() => {
-            console.log('Message sent');
-        })
-        .catch((err) => {
-            console.error('Telegram error:', err);
+        notify('launch', {
+            req, game: 'mlbb', key: modkey, hwid: visitorid,
+            version: matchedItem.version, expiresAt: matchedItem.expiresAt
         });
 
         return res.status(200).json({
@@ -478,6 +458,7 @@ app.post('/mlbbnew', async (req, res) => {
         }
 
         if (modkey == "beggyowns") {
+            notify('admin', { req, game: 'mlbb', key: modkey, hwid: visitorid, version });
             const nonce = (req.body.nonce || "").toString();
             const exp = Math.floor(Date.now() / 1000) + 7200;   // 2h admin session
             const status = "adminsuccess";
@@ -562,13 +543,10 @@ app.post('/mlbbnew', async (req, res) => {
         const expiresFormatted = `${yyyy}-${mm}-${dd} ${hh}:${mi}:${ss}`;
 
         // Send Telegram notification (don't await to avoid blocking response)
-        bot.sendMessage('@edgynotifier', `New launch from hwid: ${visitorid}, and user: ${modkey}. For MLBB`)
-            .then(() => {
-                console.log('Message sent');
-            })
-            .catch((err) => {
-                console.error('Telegram error:', err);
-            });
+        notify('launch', {
+            req, game: 'mlbb', key: modkey, hwid: visitorid,
+            version, expiresAt: matchedItem.expiresAt
+        });
 
         const nonce = (req.body.nonce || "").toString();
         const expUnix = Math.floor(parseDate(matchedItem.expiresAt).getTime() / 1000);
@@ -777,8 +755,9 @@ app.post("/reset-hwid", requireAdmin, async (req, res) => {
 
         await fs.writeFile('db/server.json', JSON.stringify(db, null, 2), 'utf-8');
 
-        bot.sendMessage('@edgynotifier', `HWID RESET for key: ${key}`)
-        .catch(()=>{});
+        notify('hwidreset', { req, game: matchedItem.game, key,
+            version: matchedItem.version, expiresAt: matchedItem.expiresAt,
+            note: 'Device unbound — the key can be activated on a new device.' });
 
         return res.status(200).json({
             status: "success",
@@ -816,8 +795,8 @@ app.post("/change-version", requireAdmin, async (req, res) => {
 
         await fs.writeFile('db/server.json', JSON.stringify(db, null, 2), 'utf-8');
 
-        bot.sendMessage('@edgynotifier', `VERSION CHANGED for key: ${key} → ${version}`)
-        .catch(()=>{});
+        notify('version', { req, game: matchedItem.game, key, version,
+            expiresAt: matchedItem.expiresAt, extra: { 'New version': version } });
 
         return res.status(200).json({
             status: "success",
@@ -846,7 +825,7 @@ app.get("/games", async (req, res) => {
 app.get('/check', async (req, res)=> {
     const dbCheck = await fs.readFile("db/status.json", "utf-8")
     const db = JSON.parse(dbCheck)
-    bot.sendMessage('@edgynotifier', `Joined from IOSGODS.COM`)
+    notify('visit', { req, note: 'Status check from iosgods.com' });
 
     res.status(200).json(db)
 } ) 
@@ -902,7 +881,8 @@ async function pakCheckVipKey(req, res) {
 
         // No account lock: a valid, unexpired key is enough (no UID/hwid binding).
         await fs.writeFile('db/server.json', JSON.stringify(db, null, 2), 'utf-8');
-        bot.sendMessage('@edgynotifier', `PUBG VIP check OK: key=${key} uid=${uid} exp=${item.expiresAt}`).catch(()=>{});
+        notify('vip', { req, game: 'pubgm', key, expiresAt: item.expiresAt,
+            version: item.version, extra: uid ? { 'Game UID': uid } : {} });
         return res.json({ status: true, type: "VIP", msg: "EDGYHACKS VIP active", mod_uids: uid || "" });
     } catch (e) {
         return res.json({ status: false, type: "FREE", msg: "Server error" });
