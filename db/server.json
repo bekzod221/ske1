@@ -62,7 +62,7 @@
     {
         "id": "1779371133955_nbz3dsxnz",
         "key": "BMNN3S59",
-        "hwid": "",
+        "hwid": "FEEC5BBD-BD69-4016-8290-DE930C03A30C",
         "version": "1.0",
         "duration": "365d",
         "expiresAt": "28.07.2027 13:22:41"
@@ -1246,7 +1246,7 @@
     {
         "id": "1789368582420_r2r2f17ap",
         "key": "MELKEY735",
-        "hwid": "A470F794-F4B0-476C-9F19-165163F98F8D",
+        "hwid": "FFF627DF-6F1E-4E8F-B5F7-D711339AE1D6",
         "version": "1.0",
         "duration": "90d",
         "expiresAt": "22.12.2026 01:17:11"
@@ -1430,7 +1430,7 @@
     {
         "id": "1795873738858_pokobrkmr",
         "key": "PGKEY919",
-        "hwid": "EF6221F5-6BE4-4A09-8EF5-89CA7034B9DA",
+        "hwid": "CBE12FBA-3E0A-42FB-98A1-DE6A32C418F1",
         "version": "1.0",
         "duration": "90d",
         "expiresAt": "27.02.2027 17:06:25"
@@ -1444,20 +1444,12 @@
         "expiresAt": null
     },
     {
-        "id": "1797073436368_urhxjwomq",
-        "key": "edgy-1005",
-        "hwid": "37BDC39C-5ECA-46E1-BF7C-2F74B137ABD5",
-        "version": "1.0",
-        "duration": "7d",
-        "expiresAt": "19.12.2026 11:08:23"
-    },
-    {
         "id": "1797073503086_vi2t3u61z",
         "key": "edgy-1011",
-        "hwid": "",
+        "hwid": "99841C5E-0CBB-4FE8-8357-5541A9AF5A1F",
         "version": "1.0",
         "duration": "7d",
-        "expiresAt": null
+        "expiresAt": "19.12.2026 17:25:12"
     },
     {
         "id": "1797073641064_14af6sks4",
@@ -1465,12 +1457,12 @@
         "hwid": "",
         "version": "1.0",
         "duration": "7d",
-        "expiresAt": null
+        "expiresAt": "19.12.2026 19:39:38"
     },
     {
         "id": "1797073735254_tvrasvxb4",
         "key": "edgy-1010",
-        "hwid": "BE5F7786-43F7-4E1D-AC80-4E725945FE8A",
+        "hwid": "",
         "version": "1.0",
         "duration": "7d",
         "expiresAt": "19.12.2026 12:55:43"
@@ -1478,7 +1470,7 @@
     {
         "id": "1797073783977_fuxhnb9ct",
         "key": "edgy-1013",
-        "hwid": "736B7C4A-4290-409C-B750-223346C7E415",
+        "hwid": "D3E1B5A0-DE31-4807-9E8F-9D704920D8BB",
         "version": "1.0",
         "duration": "7d",
         "expiresAt": "19.12.2026 13:26:59"
@@ -1510,10 +1502,10 @@
     {
         "id": "1797076713513_pgvmxqv36",
         "key": "CCOPS27",
-        "hwid": "",
+        "hwid": "2E66FD2B-A517-4EDA-B8A3-D6A5EB2EEED0",
         "version": "1.0",
         "duration": "5d",
-        "expiresAt": null
+        "expiresAt": "17.12.2026 16:26:13"
     },
     {
         "id": "1797076786454_dq4h7hgp3",
@@ -1554,5 +1546,109 @@
         "version": "1.0",
         "duration": "24h",
         "expiresAt": "13.12.2026 14:17:23"
+    },
+    {
+        "id": "1797087879593_dpk37o3un",
+        "key": "boSS",
+        "hwid": "201E2D1B-0199-4559-BBF7-BA6E5E42C36A",
+        "version": "1.0",
+        "duration": "365d",
+        "expiresAt": "12.12.2027 15:05:15"
+    },
+    {
+        "id": "1797093620939_78cbr4zav",
+        "key": "CCOPS12",
+        "hwid": "C9ECEAC0-A0EE-44A9-BAF9-91300778B09C",
+        "version": "1.0",
+        "duration": "7d",
+        "expiresAt": "19.12.2026 17:09:51"
+    },
+    {
+        "id": "1797114077618_8ds8t56bd",
+        "key": "CCODM15",
+        "hwid": "250BEB60-5817-45B8-B734-42F5B55A4E70",
+        "version": "1.0",
+        "duration": "20d",
+        "expiresAt": "02.01.2027 00:09:54"
+    },
+    {
+        "id": "1797117254761_re8jda2du",
+        "key": "edgy-1000",
+        "hwid": "32EC35E4-D25B-4A73-8D05-67B7FD22E140",
+        "version": "1.0",
+        "duration": "7d",
+        "expiresAt": "19.12.2026 23:29:46"
+    },
+    {
+        "id": "1797122614257_e2zuev9jk",
+        "key": "MELKEY201",
+        "hwid": "89CE8A5A-F4DC-4347-8687-1C576C71FDF5",
+        "version": "1.0",
+        "duration": "4d",
+        "expiresAt": "17.12.2026 02:11:34"
+    },
+    {
+        "id": "1797166172205_nu46qtk5h",
+        "key": "CCOPS221",
+        "hwid": "12D5EBA2-24DC-4420-B7B6-404F3FB3A38B",
+        "version": "1.0",
+        "duration": "24h",
+        "expiresAt": "14.12.2026 12:50:09"
+    },
+    {
+        "id": "1797179356589_h6lpdf8ey",
+        "key": "CODKEY21",
+        "hwid": "D78214D5-772D-4011-A24A-E604E33EA707",
+        "version": "1.0",
+        "duration": "3d",
+        "expiresAt": "16.12.2026 16:35:01"
+    },
+    {
+        "id": "1797210744448_w5diet9s5",
+        "key": "edgy-1014",
+        "hwid": "9E2FA362-1812-4AD0-93E1-8514D969C22B",
+        "version": "1.0",
+        "duration": "7d",
+        "expiresAt": "21.12.2026 21:53:19"
+    },
+    {
+        "id": "1797242364263_rj63oyweb",
+        "key": "CCODM81",
+        "hwid": "096CB0C1-006C-4AEE-9F80-B8312B6C1C43",
+        "version": "1.0",
+        "duration": "7d",
+        "expiresAt": "21.12.2026 14:51:42"
+    },
+    {
+        "id": "1797324907906_pghed3s0r",
+        "key": "edgy-1015",
+        "hwid": "",
+        "version": "1.0",
+        "duration": "1h",
+        "expiresAt": null
+    },
+    {
+        "id": "1797339390092_15jo1138x",
+        "key": "edgy-1016",
+        "hwid": "7E6B4CC8-583B-4D8D-89F0-866B4FB643D9",
+        "version": "1.0",
+        "duration": "1h",
+        "expiresAt": "15.12.2026 16:30:20"
+    },
+    {
+        "id": "1797339648467_3gujmglra",
+        "key": "edgy-1005",
+        "hwid": "87575DDD-9828-48B0-B63F-D53DFFAC29AD",
+        "version": "1.0",
+        "duration": "25d",
+        "expiresAt": "09.01.2027 13:17:52"
+    },
+    {
+        "id": "1797351346927_1w7s4xckl",
+        "key": "CCOPS71",
+        "hwid": "",
+        "version": "1.0",
+        "duration": "7d",
+        "expiresAt": null
     }
 ]
